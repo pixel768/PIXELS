@@ -1,0 +1,16 @@
+PIXELS build status
+===================
+
+Local checks performed in the available Linux environment:
+- Python bytecode compilation (py_compile): PASS
+- Windows executable build: NOT RUN (PyInstaller is not installed here, and this host is Linux)
+- Windows runtime test: NOT RUN
+- Microsoft Defender / SmartScreen test: NOT RUN
+
+A real Windows executable cannot be produced reliably by running PyInstaller on
+this Linux host. The included GitHub Actions workflow builds it on a genuine
+Windows runner and uploads the complete dist/PIXELS folder as an artifact.
+
+The resulting app is unsigned. The workflow does not disable, evade, or modify
+Windows security checks. SmartScreen reputation warnings may still appear for
+new unsigned software. Keep the source available and let users inspect it.
